@@ -2676,3 +2676,29 @@ html[data-theme="dark"] .hero__bg {
 #opiniones .section__head h2::after { background: linear-gradient(90deg, #FFFFFF, rgba(255,255,255,.35)); }
 /* Número de WhatsApp del nav en una sola línea */
 .btn__hint { white-space: nowrap; }
+
+/* ── 📱 Celular (28-nov-2026, Dev Central; Joseph: «arreglalo») ─────────────────────────────────────────────
+   El botón de WhatsApp del encabezado no se escondía en el celular (.btn, más arriba, le ganaba a .hide-sm) y empujaba el
+   menú fuera de la pantalla: la página se movía de lado. Queda como ícono junto al menú (se usa: no se quita); el número
+   sigue para lectores de pantalla y para el medidor. Vuelta atrás: kit E:\DevCoordinador\_scratch\celular_ep_th_20261128. */
+@media (max-width: 900px){
+  .nav__inner{gap: 10px}
+  .nav__actions{gap: 8px}
+  .nav__actions .btn.hide-sm[data-wa-message]{display: inline-flex; flex: none; width: 44px; height: 44px; padding: 0; gap: 0;
+    justify-content: center}
+  .nav__actions .btn.hide-sm[data-wa-message] .btn__hint{position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0}
+  .nav__actions .btn.hide-sm:not([data-wa-message]){flex: 0 1 auto; white-space: normal; text-align: center}
+}
+@media (max-width: 359px){
+  .brand__text small{display: none}
+  .bank-card .bank-row .v.big, .acct .arow .v.big{font-size: 14px; letter-spacing: 0}
+}
+.bank-card .bank-row .v.big .vtext, .acct .arow .v.big .vtext{overflow-wrap: anywhere}
+.hero{overflow-x: clip}
+/* Computador o tablet donde el menú no cabe (901 a 1359 px): los enlaces empujaban el botón de WhatsApp fuera de la pantalla
+   y la página no deja moverse de lado (no se veía): pasan al menú, como en el celular. Más ancho, igual que antes. */
+@media (min-width: 901px) and (max-width: 1359px){
+  .nav__links{display: none}
+  .nav__burger{display: block}
+}
